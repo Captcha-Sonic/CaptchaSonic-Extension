@@ -6,28 +6,38 @@
 
 ### Browser Extension · RPA Integration · Web Unlocker
 
-[![Version](https://img.shields.io/badge/version-v0.3.1-blue?style=for-the-badge)](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v0.4.1-blue?style=for-the-badge)](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases)
+[![License: Proprietary](https://img.shields.io/badge/license-Proprietary-lightgrey?style=for-the-badge)](Licence)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases)
 [![Firefox](https://img.shields.io/badge/Firefox-Add--on-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases)
 [![Edge](https://img.shields.io/badge/Edge-Extension-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases)
 
 **Automatically solve CAPTCHAs using cutting-edge AI — no manual intervention needed.**
 
-[📥 Download v0.3.1](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases) · [🌐 Website](https://captchasonic.com) · [📊 Dashboard](https://my.captchasonic.com) · [💬 Discord](https://discord.captchasonic.com) · [✈️ Telegram](https://telegram.captchasonic.com)
+[📥 Download v0.4.1](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases) · [🌐 Website](https://captchasonic.com) · [📊 Dashboard](https://my.captchasonic.com) · [💬 Discord](https://discord.captchasonic.com) · [✈️ Telegram](https://telegram.captchasonic.com)
 
 </div>
 
 ---
 
-## 🚀 What's New in v0.3.3
+## 🚀 What's New in v0.4.1
 
-- 🔧 Improved **Geetest v4 Slide** solve accuracy with human-like drag simulation
-- 🛡️ Enhanced **reCAPTCHA** detection reliability
-- 🎯 Added **Binance CAPTCHA** solver support
-- ⚡ Faster background task resolution and reduced latency
-- 🐛 Bug fixes across content scripts and proxy handling
-- 🌍 Multi-browser build pipeline (Chrome MV3, Firefox MV2, Edge MV3)
+- 🎧 **reCAPTCHA v2 audio solving**: audio challenges now use CaptchaSonic's new audio task. Choose **Audio** in the popup to use it
+- 🔀 **Switch at any time**: changing between Recognition and Audio also switches a challenge that is already open
+- 🐛 **Fixed endless page loading**: pages no longer keep showing as loading after a solver starts
+
+<details>
+<summary><strong>Added in v0.4.0</strong></summary>
+
+- ⏱️ Click, drag, solve and submit delays for each CAPTCHA provider
+- ⚡ Settings apply right away, with no page reload
+- 🧩 New **Slide** provider in the popup
+- 🪶 Solvers load only on pages that have a supported CAPTCHA
+- 🎨 Refreshed popup and settings page, with clearer API key and balance errors
+
+</details>
+
+See all versions on the [Releases page](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases).
 
 ---
 
@@ -36,8 +46,7 @@
 | CAPTCHA Type | Status | Notes |
 |:---|:---:|:---|
 | **PopularCaptcha** (Image / Grid / BBox / Multi) | ✅ Supported | Full challenge-type coverage |
-| **reCAPTCHA v2** (Visible & Invisible) | ✅ Supported | Checkbox + image challenges |
-| **reCAPTCHA v3** | ✅ Supported | Score-based token generation |
+| **reCAPTCHA v2** (Visible & Invisible) | ✅ Supported | Checkbox, image and audio challenges |
 | **AWS WAF CAPTCHA** | ✅ Supported | Puzzle-based challenges |
 | **Geetest v3** (Slide / Click) | ✅ Supported | Multiple challenge modes |
 | **Geetest v4** (Slide) | ✅ Supported | Adaptive slide solving |
@@ -48,21 +57,23 @@
 | **TikTok CAPTCHA** | ✅ Supported | Slide, circle, and click types |
 | **Prosopo / Procaptcha** | ✅ Supported | PoW-based challenges |
 | **Binance CAPTCHA** | ✅ Supported | Custom puzzle challenges |
-| **Universal OCR** | 🔜 Coming Soon | General-purpose text recognition |
+| **Text CAPTCHAs (OCR)** | ✅ Supported | On configured sites; add your own in Captcha config |
+| **Slide CAPTCHAs** | ✅ Supported | On configured sites; add your own in Captcha config |
 
 ---
 
 ## ⚡ Key Features
 
 - **🤖 AI-Powered Solving** — Leverages advanced AI models for high-accuracy CAPTCHA resolution
-- **🔌 Zero-Config Integration** — Works automatically on any website with supported CAPTCHAs
+- **🔌 Simple Setup** — Add your API key once, and supported CAPTCHAs are solved automatically
 - **🌐 Multi-Browser Support** — Chrome, Firefox, Edge, Brave, and all Chromium-based browsers
 - **📱 Mobile Compatible** — Touch event simulation for mobile browser environments
-- **⚙️ Custom API Endpoint** — Connect your own solving infrastructure via settings
-- **🔐 Integrity Verification** — Built-in WASM-based request signing for tamper-proof communication
-- **🎨 Theming Support** — Light & dark mode with customizable popup UI
+- **⚙️ Per-CAPTCHA Settings** — Turn each provider on or off and set its own delays
+- **🔐 Signed Requests** — Requests to the API are signed with a built-in WASM module
+- **🎨 Light & Dark Mode** — The popup follows your system theme
+- **🌍 25 Languages** — Choose the language in the popup
 - **📊 Analytics Dashboard** — Track solve rates, usage, and performance at [my.captchasonic.com](https://my.captchasonic.com)
-- **🧩 Proxy Management** — Built-in proxy support with health checking and rotation
+- **🚫 Blocked Websites** — Choose sites where CaptchaSonic should not run
 - **🔄 Auto-Retry Logic** — Smart retry with countdown notifications on transient failures
 
 ---
@@ -76,23 +87,14 @@
    - 🟢 **Chrome / Brave / Edge:** [Chrome Installation Guide](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/blob/main/how_to_Install_Zip_Chrome_Extension_Guide.md)
    - 🟠 **Firefox:** [Firefox Installation Guide](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/blob/main/how_to_Install_Zip_Chrome_Extension_Guide.md#loading-extensions-in-mozilla-firefox)
 
-
-#### Build Targets
-
-| Command | Browser | Manifest |
-|:---|:---|:---|
-| `bun run build:chrome` | Chrome / Brave / Edge | MV3 |
-| `bun run build:firefox` | Firefox | MV2 |
-| `bun run build:edge` | Edge | MV3 |
-| `bun run build:all` | All browsers | — |
-
 ---
 
 ## ⚡ How to Use
 
 1. **Install** the CaptchaSonic extension in your browser.
-2. **Visit** any webpage with a supported CAPTCHA challenge.
-3. **Relax** — CaptchaSonic detects and solves the CAPTCHA automatically.
+2. **Get your API key** from the [dashboard](https://my.captchasonic.com) and paste it into the popup.
+3. **Visit** any webpage with a supported CAPTCHA.
+4. **Relax**: CaptchaSonic detects and solves the CAPTCHA automatically.
 
 > No manual clicking, no tokens to copy — it just works.
 
@@ -108,7 +110,7 @@ captchasonic-extension/
 │   ├── options/           # Settings page
 │   └── *.content.js       # Per-CAPTCHA detection & solving logic
 ├── src/
-│   ├── tools.js           # Shared utilities (DOM, canvas, drag simulation)
+│   ├── tools/             # Shared utilities (DOM, canvas, drag simulation)
 │   ├── integrity.js       # WASM-based request signing
 │   └── proto/             # Protobuf definitions
 ├── public/
@@ -137,7 +139,7 @@ captchasonic-extension/
 <details>
 <summary><strong>Is CaptchaSonic free to use?</strong></summary>
 
-CaptchaSonic offers free usage during the beta period. Paid plans with affordable pricing will be available after the beta ends.
+The extension is free to install. Solving uses your CaptchaSonic balance or plan. See prices on the [dashboard](https://my.captchasonic.com).
 </details>
 
 <details>
@@ -153,18 +155,6 @@ CaptchaSonic uses advanced AI vision models to achieve high solve rates. Accurac
 </details>
 
 <details>
-<summary><strong>Can I use my own API endpoint?</strong></summary>
-
-Yes. Go to the extension settings and configure a custom API endpoint to route solve requests through your own infrastructure.
-</details>
-
-<details>
-<summary><strong>Does it work with proxies?</strong></summary>
-
-Yes. CaptchaSonic includes a built-in proxy manager with health checking, rotation, and support for HTTP/HTTPS/SOCKS5 protocols.
-</details>
-
-<details>
 <summary><strong>Can I suggest new CAPTCHA types or features?</strong></summary>
 
 Absolutely! Open an issue in this repository or reach out on [Discord](https://discord.captchasonic.com) or [Telegram](https://telegram.captchasonic.com).
@@ -172,32 +162,24 @@ Absolutely! Open an issue in this repository or reach out on [Discord](https://d
 
 ---
 
-## 🧑‍💻 Contributing
+## 🧑‍💻 Feedback
 
-We welcome contributions! To get started:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Commit your changes (`git commit -m 'feat: add my feature'`)
-4. Push to the branch (`git push origin feature/my-feature`)
-5. Open a Pull Request
-
-Please follow our [Contribution Guidelines](CONTRIBUTING.md) and ensure all builds pass before submitting.
+Found a bug or a CAPTCHA that isn't solved? [Open an issue](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/issues) with your browser, the CaptchaSonic version and the page where it happened.
 
 ---
 
 ## 📄 License
 
-CaptchaSonic is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+CaptchaSonic is proprietary software. See the [Licence](Licence) file for the terms.
 
 ---
 
 <div align="center">
 
-![CaptchaSonic](https://github.com/user-attachments/assets/1b82f378-38bc-40a4-a843-4e30e512b4b9)
+<img src="popup-v0.4.1.png" alt="CaptchaSonic popup in dark mode, and in light mode with the reCAPTCHA Recognition and Audio options open" width="700">
 
-### ⚡ Try CaptchaSonic today — free AI CAPTCHA solving, zero hassle.
+### ⚡ Try CaptchaSonic today — AI CAPTCHA solving, zero hassle.
 
-[Download v0.3.3](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases) · [Get Started](https://captchasonic.com)
+[Download v0.4.1](https://github.com/Captcha-Sonic/CaptchaSonic-Extension/releases) · [Get Started](https://captchasonic.com)
 
 </div>
